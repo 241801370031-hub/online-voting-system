@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vote Page</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Georgia, serif;
+        }
+
+        body{
+            background:#e6e6e6;
+        }
+
+        /* HEADER */
+        .header{
+            background:#c7861b;
+            padding:15px 40px;
+            display:flex;
+            align-items:center;
+        }
+
+        .header img{
+            width:60px;
+            margin-right:20px;
+        }
+
+        .header h1{
+            margin:auto;
+            font-size:30px;
+        }
+
+        /* BACK BUTTON */
+        .back{
+            margin:20px 40px;
+            font-size:22px;
+            cursor:pointer;
+        }
+
+        /* TABLE HEADER */
+        .table-head{
+            width:85%;
+            margin:0 auto;
+            background:#b8c7c9;
+            border-radius:15px;
+            padding:15px;
+            display:grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            text-align:center;
+            font-weight:bold;
+        }
+
+        /* ROW CARD */
+        .row{
+            width:85%;
+            margin:20px auto;
+            background:#c8d7d9;
+            border-radius:20px;
+            padding:20px;
+            display:grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            align-items:center;
+            text-align:center;
+        }
+
+        .row img{
+            width:80px;
+            margin:auto;
+        }
+
+        .vote-btn{
+            padding:10px 30px;
+            background:linear-gradient(to right,#4b00ff,#7b00ff);
+            border:none;
+            border-radius:20px;
+            color:black;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .vote-btn:hover{
+            opacity:0.9;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="logo.png">
+    <h1>ONLINE VOTING SYSTEM</h1>
+    <h2 id="electionTypeHeading" style="margin-left:40px; font-size:20px; color:#333"></h2>
+</div>
+
+<div class="back" onclick="goBack()">←</div>
+
+<!-- TABLE HEADER -->
+<div class="table-head">
+    <div>SYMBOL</div>
+    <div>PARTY</div>
+    <div>CANDIDATE NAME</div>
+    <div>VOTE</div>
+</div>
+
+<!-- ROWS -->
+
+<div class="row">
+    <img src="party1.png">
+    <div>TDP</div>
+    <div>Chandra babu</div>
+    <div><button class="vote-btn" onclick="castVote('TDP')">VOTE</button></div>
+</div>
+
+<div class="row">
+    <img src="party5.png">
+    <div>YCP</div>
+    <div>Jagan</div>
+    <div><button class="vote-btn" onclick="castVote('YCP')">VOTE</button></div>
+</div>
+
+<div class="row">
+    <img src="party4.png">
+    <div>INC</div>
+    <div>Sharmila</div>
+    <div><button class="vote-btn" onclick="castVote('INC')">VOTE</button></div>
+</div>
+
+<div class="row">
+    <img src="party3.png">
+    <div>JSP</div>
+    <div>Pavan kalyan</div>
+    <div><button class="vote-btn" onclick="castVote('JSP')">VOTE</button></div>
+</div>
+
+<div class="row">
+    <img src="party6.png">
+    <div>BJP</div>
+    <div>Narendra Modi</div>
+    <div><button class="vote-btn" onclick="castVote('BJP')">VOTE</button></div>
+</div>
+
+<div class="row">
+    <img src="party8.png">
+    <div>NOTA</div>
+    <div>---</div>
+    <div><button class="vote-btn" onclick="castVote('NOTA')">VOTE</button></div>
+</div>
+
+<script>
+// show the chosen election type
+window.addEventListener('DOMContentLoaded', function() {
+    const type = localStorage.getItem('currentElection') || 'General';
+    const heading = document.getElementById('electionTypeHeading');
+    if (heading) {
+        heading.textContent = type + ' ballot';
+    }
+});
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

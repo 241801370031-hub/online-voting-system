@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Profile</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#e6e6e6;
+        }
+
+        /* HEADER */
+        .header{
+            background:linear-gradient(to right,#3a00ff,#8e2de2);
+            padding:25px 40px;
+            text-align:center;
+            position:relative;
+            color:black;
+        }
+
+        .back{
+            position:absolute;
+            left:30px;
+            top:35px;
+            font-size:22px;
+            cursor:pointer;
+            background:#ddd;
+            padding:8px 12px;
+            border-radius:50%;
+        }
+
+        .header h1{
+            font-size:36px;
+        }
+
+        .header h2{
+            margin-top:10px;
+            font-weight:normal;
+        }
+
+        /* PROFILE IMAGE */
+        .profile-section{
+            padding:30px 60px;
+        }
+
+        .avatar{
+            width:120px;
+            height:120px;
+            background:#ccc;
+            border-radius:50%;
+            position:relative;
+        }
+
+        .online-dot{
+            width:18px;
+            height:18px;
+            background:green;
+            border-radius:50%;
+            position:absolute;
+            bottom:10px;
+            right:10px;
+        }
+
+        /* FORM */
+        .form-section{
+            padding:0 60px 40px 60px;
+        }
+
+        .form-title{
+            margin:20px 0;
+            font-size:22px;
+        }
+
+        .form-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:25px 60px;
+        }
+
+        .form-group{
+            display:flex;
+            flex-direction:column;
+        }
+
+        .form-group input{
+            height:45px;
+            border:none;
+            background:#cfcfcf;
+            padding:10px;
+            border-radius:8px;
+        }
+
+        .full-width{
+            grid-column:span 2;
+        }
+
+        /* LOGOUT BUTTON */
+        .logout{
+            margin-top:40px;
+            text-align:center;
+        }
+
+        .logout button{
+            background:red;
+            color:black;
+            padding:12px 60px;
+            border:none;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="back" onclick="goBack()">←</div>
+    <h1>ONLINE VOTING SYSTEM</h1>
+    <h2>Admin Profile</h2>
+</div>
+
+<!-- PROFILE IMAGE -->
+<div class="profile-section">
+    <div class="avatar">
+        <div class="online-dot"></div>
+    </div>
+</div>
+
+<!-- FORM -->
+<div class="form-section">
+
+    <div class="form-title">Edit Profile</div>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>First Name</label>
+            <input type="text">
+        </div>
+
+        <div class="form-group">
+            <label>Last Name</label>
+            <input type="text">
+        </div>
+
+        <div class="form-group full-width">
+            <label>Username</label>
+            <input type="text">
+        </div>
+
+        <div class="form-group full-width">
+            <label>Email Address</label>
+            <input type="email">
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text">
+        </div>
+
+        <div class="form-group">
+            <label>Location</label>
+            <input type="text">
+        </div>
+
+    </div>
+
+    <div class="logout">
+        <button onclick="logout()">→ LOGOUT</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

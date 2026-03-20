@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Voting System</title>
+    <link rel="stylesheet" href="login.css">
+    <style>
+
+.forgot {
+        text-align: right;
+        margin-top: 10px;
+        font-size: 20px;
+    }
+    </style>
+</head>
+<body>
+
+<div class="back-btn" onclick="goBack()">←</div>
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="left-panel">
+        <img src="logo.png" alt="vote">
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-panel">
+        <h1>WELCOME</h1>
+
+        <label>Admin ID</label>
+        <input type="text" id="adminId" placeholder="Enter admin ID">
+
+        <label>Password</label>
+        <div class="pw-wrapper">
+            <input type="password" id="adminPassword">
+            <span class="show-pass" onclick="togglePassword('adminPassword', this)">👁️</span>
+        </div>
+
+        <a href="forgot pass.html" class="forgot">forgot password?</a>
+
+        <a href="login.html">
+        <button type="button">USER LOGIN</button> 
+        </a>
+
+        <button class="continue-btn" onclick="adminLogin()">ADMIN LOGIN</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+

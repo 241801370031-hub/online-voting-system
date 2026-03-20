@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Election Results</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Georgia, serif;
+        }
+
+        body{
+            background:#e6e6e6;
+        }
+
+        /* HEADER */
+        .header{
+            background:#c7861b;
+            padding:15px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .header h2{
+            color:black;
+        }
+
+        /* TITLE */
+        .title-section{
+            padding:30px 60px;
+        }
+
+        .title-section h1{
+            margin-bottom:5px;
+        }
+
+        /* SUMMARY CARDS */
+        .summary{
+            display:flex;
+            justify-content:space-around;
+            margin:30px 60px;
+        }
+
+        .card{
+            width:300px;
+            padding:30px;
+            border-radius:20px;
+            color:white;
+            text-align:center;
+            font-size:20px;
+        }
+
+        .blue{ background:#3d35cc; }
+        .green{ background:#21b000; }
+        .pink{ background:#d10b6b; }
+
+        /* CHART SECTION */
+        .charts{
+            display:flex;
+            justify-content:space-around;
+            margin:40px 40px;
+        }
+
+        .chart-box{
+            width:45%;
+            background:#f4f4f4;
+            padding:20px;
+            border-radius:20px;
+        }
+
+        /* TABLE */
+        .table-section{
+            margin:40px 60px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th{
+            background:#4fc3c9;
+            padding:15px;
+            font-size:20px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            font-size:18px;
+        }
+
+        tr:nth-child(even){
+            background:#c8e6e8;
+        }
+
+        tr:nth-child(odd){
+            background:#b2d8db;
+        }
+
+        /* BACK BUTTON */
+        .back {
+            font-size: 22px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="back" onclick="goBack()">←</div>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>ONLINE VOTING SYSTEM</h2>
+</div>
+
+<!-- TITLE -->
+<div class="title-section">
+    <h1>Election Results</h1>
+    <p>Live vote counting and analytics</p>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary">
+    <div class="card blue">
+        TOTAL VOTES<br><br>
+        <strong>12,600</strong>
+    </div>
+
+    <div class="card green">
+        Leading Candidate<br><br>
+        <strong>CHANDRA BABU</strong><br>
+        TDP
+    </div>
+
+    <div class="card pink">
+        Win Margin<br><br>
+        <strong>4.9%</strong>
+    </div>
+</div>
+
+<!-- CHARTS -->
+<div class="charts">
+
+    <div class="chart-box">
+        <h3>Vote Distribution</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+        <h3>Vote Share by Party</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+</div>
+
+<!-- MLA TABLE -->
+<div class="table-section">
+    <h2>Vidhan Sabha Elections (AP MLA’s)</h2>
+
+    <table>
+        <tr>
+            <th>RANK</th>
+            <th>CANDIDATE</th>
+            <th>VOTES</th>
+            <th>VOTE %</th>
+        </tr>
+        <tr><td>#1</td><td>CHANDRA BABU</td><td>3,450</td><td>27.7%</td></tr>
+        <tr><td>#2</td><td>PAVAN KALYAN</td><td>2,890</td><td>24.4%</td></tr>
+        <tr><td>#3</td><td>SHARMILA</td><td>2,760</td><td>20.2%</td></tr>
+        <tr><td>#4</td><td>JAGAN</td><td>2,250</td><td>18.5%</td></tr>
+    </table>
+</div>
+
+<!-- MP TABLE -->
+<div class="table-section">
+    <h2>Lok Sabha Elections (AP MP’s)</h2>
+
+    <table>
+        <tr>
+            <th>RANK</th>
+            <th>CANDIDATE</th>
+            <th>VOTES</th>
+            <th>VOTE %</th>
+        </tr>
+        <tr><td>#1</td><td>K. Ram Mohan Naidu</td><td>3,389</td><td>26.2%</td></tr>
+        <tr><td>#2</td><td>Uday Srinivas</td><td>2,858</td><td>23.3%</td></tr>
+        <tr><td>#3</td><td>P. Parameswara Rao</td><td>2,590</td><td>20.3%</td></tr>
+        <tr><td>#4</td><td>Y.S. Ainash Reddy</td><td>2,276</td><td>18.4%</td></tr>
+    </table>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Online Voting System</title>
+    <link rel="stylesheet" href="login.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(to bottom right, #7f2aff, #2fa3c7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 850px;
+            background: #e6e6e6;
+            padding: 50px 70px;
+            border-radius: 30px;
+            position: relative;
+        }
+
+        .logo {
+            position: absolute;
+            left: 30px;
+            top: 25px;
+        }
+
+        .back {
+            position: absolute;
+            left: 30px;
+            top: 80px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px 60px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input, select {
+            height: 45px;
+            padding: 10px;
+            border-radius: 12px;
+            border: 2px solid #222;
+            background: #dcdcdc;
+        }
+
+        /* password toggle styling */
+        .pw-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .pw-wrapper input {
+            flex: 1;
+        }
+        .show-pass {
+            position: absolute;
+            right: 15px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 18px;
+        }
+
+        small {
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">ONLINE VOTING SYSTEM</div>
+    <button onclick="goBack()">←</button>
+
+    <h1>Register Now!</h1>
+
+    <form onsubmit="return validateForm()">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <input type="text" id="fname" placeholder="First Name :">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="lname" placeholder="Last Name :">
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender :</label>
+                <select id="gender">
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="date" id="dob">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="phone" placeholder="Phone Number :">
+                <small>Note: Please provide the Phone Number linked to Aadhaar ID</small>
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email :">
+            </div>
+            
+            <div class="form-group">
+                <div class="pw-wrapper">
+                    <input type="password" id="password" placeholder="Password :">
+                    <span class="show-pass" onclick="togglePassword('password', this)">👁️</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="pw-wrapper">
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password :">
+                    <span class="show-pass" onclick="togglePassword('confirmPassword', this)">👁️</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="state" placeholder="State :">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="pincode" placeholder="Pin code :">
+            </div>
+
+        </div>
+        <div>
+            <button class="admin-btn" type="submit">Continue</button>
+        </div>
+    </form>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Election</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body {
+            background: #e6e6e6;
+        }
+
+        /* HEADER */
+        .header {
+            background: #c7861b;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header img {
+            position: absolute;
+            left: 20px;
+            top: 10px;
+            width: 60px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+        }
+
+        /* CONTENT */
+        .container {
+            padding: 40px 80px;
+        }
+
+        .back {
+            font-size: 22px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        /* LOCATION CARD */
+        .location-card {
+            background: #b7c5c8;
+            padding: 30px;
+            border-radius: 25px;
+            width: 700px;
+            margin: auto;
+            margin-bottom: 50px;
+        }
+
+        .location-card h2 {
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        select {
+            padding: 8px;
+            width: 200px;
+        }
+
+        .show-btn {
+            display: block;
+            margin: auto;
+            padding: 10px 40px;
+            background: linear-gradient(to right, #6a11cb, #7b68ee);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* ELECTION CARDS */
+        .election-card {
+            background: #e3b1b1;
+            padding: 35px;
+            border-radius: 25px;
+            margin: 30px auto;
+            width: 800px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vote-btn {
+            background: #9a79c8;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #b7c5c8;
+            margin-top: 50px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="logo.png">
+    <h1>ONLINE VOTING SYSTEM</h1>
+</div>
+
+<div class="container">
+
+    <div class="back" onclick="goBack()">←</div>
+
+    <!-- LOCATION -->
+    <div class="location-card">
+        <h2>Select Location</h2>
+
+        <div class="row">
+            <div>
+                <label>State / Union Territory:</label><br>
+                <select id="state" onchange="populateDistricts()">
+                    <option value="">Select state</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Telangana</option>
+                    <option>Karnataka</option>
+                </select>
+            </div>
+
+            <div>
+                <label>District:</label><br>
+                <select id="district">
+                    <option value="">Select District</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="show-btn" onclick="showElection()">Show Election</button>
+    </div>
+
+    <!-- ELECTION OPTIONS (replaced with card list) -->
+    <div id="electionSection" style="display:none;">
+        <div id="electionsList" style="display:none;">
+            <div class="election-card">
+                <div>Vidhan Sabha Elections&nbsp;&nbsp;(<strong>MLA</strong>)</div>
+                <button class="vote-btn" onclick="selectElection('MLA')">VOTE NOW</button>
+            </div>
+            <div class="election-card">
+                <div>Lok Sabha elections&nbsp;&nbsp;(<strong>MP</strong>)</div>
+                <button class="vote-btn" onclick="selectElection('MP')">VOTE NOW</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    @2026 Online Voting System | Secure Digital Voting
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

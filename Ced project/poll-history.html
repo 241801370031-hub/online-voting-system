@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Poll History</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #e6e6e6;
+        }
+
+        /* HEADER */
+        .header {
+            background: #c7861b;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            width: 50px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 35px;
+            font-weight: bold;
+        }
+
+        .nav div {
+            cursor: pointer;
+        }
+
+        /* TITLE SECTION */
+        .title-section {
+            background: linear-gradient(to right, #c000ff, #ffb100);
+            padding: 30px 60px;
+            color: black;
+        }
+
+        .back {
+            font-size: 22px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .title-section h1 {
+            margin-bottom: 5px;
+        }
+
+        /* COUNTDOWN CARD */
+        .countdown-card {
+            margin: 30px 60px;
+            padding: 25px;
+            border-radius: 20px;
+            background: linear-gradient(to right, #c000ff, #ffb100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timer {
+            display: flex;
+            gap: 15px;
+        }
+
+        .time-box {
+            background: #2d2dd4;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .go-btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* HISTORY CARDS */
+        .history-card {
+            margin: 12px 60px;
+            padding: 0;
+            background: #c7d6d9;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .history-card-content {
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status {
+            padding: 4px 0;
+            width: 20%;
+            font-weight: bold;
+            color: white;
+            font-size: 14px;
+            text-align: center;
+            margin: 0;
+        }
+
+        .voted {
+            background: #c7861b;
+        }
+
+        .not-voted {
+            background: #b57c1b;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #b7c5c8;
+            margin-top: 40px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo-area">
+        <img src="logo.png">
+        <h2>ONLINE VOTING SYSTEM</h2>
+    </div>
+
+    <div class="nav">
+        <div onclick="goHome()">Home</div>
+        <div onclick="goElection()">Election</div>
+        <div>Results</div>
+        <div>Poll History</div>
+        <div onclick="goProfile()">Profile</div>
+    </div>
+</div>
+
+<!-- TITLE -->
+<div class="title-section">
+    <div class="back" onclick="goBack()">←</div>
+    <h1>Poll History</h1>
+    <p>Your participation record (Vote details are Confidential).</p>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-card">
+    <div>
+        <h2>General Election 2026</h2>
+        <p>National parliamentary Election</p>
+    </div>
+
+    <div class="timer">
+        <div class="time-box">
+            <div id="days">00</div>
+            Days
+        </div>
+        <div class="time-box">
+            <div id="hours">00</div>
+            Hours
+        </div>
+        <div class="time-box">
+            <div id="minutes">00</div>
+            Mins
+        </div>
+    </div>
+
+    <button class="go-btn" onclick="goVoting()">Go To Voting page</button>
+</div>
+
+<!-- MLA -->
+<div class="history-card" id="mlaCard">
+    <div class="history-card-content">
+        <div>
+            <h2>Vidhan Sabha Elections (MLA)</h2>
+            <small>Constituency: XYZ &nbsp;&nbsp; Election Date:</small>
+        </div>
+    </div>
+    <div class="status voted" id="mlaStatus">Voted</div>
+</div>
+
+<!-- MP -->
+<div class="history-card" id="mpCard">
+    <div class="history-card-content">
+        <div>
+            <h2>Lok Sabha elections (MP)</h2>
+            <small>Constituency: XYZ &nbsp;&nbsp; Election Date:</small>
+        </div>
+    </div>
+    <div class="status voted" id="mpStatus">Voted</div>
+</div>
+
+<div class="footer">
+    @2026 Online Voting System | Secure Digital Voting
+
+<script>
+// show history cards and update status based on actual votes
+window.addEventListener('DOMContentLoaded', function() {
+    const votedElections = JSON.parse(localStorage.getItem('votedElections') || '[]');
+    const mlaCard = document.getElementById('mlaCard');
+    const mpCard = document.getElementById('mpCard');
+    const mlaStatus = document.getElementById('mlaStatus');
+    const mpStatus = document.getElementById('mpStatus');
+    
+    // show cards if any vote has been cast
+    if (votedElections.length > 0) {
+        if (mlaCard) mlaCard.style.display = 'block';
+        if (mpCard) mpCard.style.display = 'block';
+    } else {
+        if (mlaCard) mlaCard.style.display = 'none';
+        if (mpCard) mpCard.style.display = 'none';
+    }
+    
+    // update status for each election type
+    if (votedElections.includes('MLA')) {
+        if (mlaStatus) {
+            mlaStatus.textContent = 'Voted';
+            mlaStatus.className = 'status voted';
+        }
+    }
+    if (votedElections.includes('MP')) {
+        if (mpStatus) {
+            mpStatus.textContent = 'Voted';
+            mpStatus.className = 'status voted';
+        }
+    }
+});
+</script>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

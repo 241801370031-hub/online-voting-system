@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Election Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #e5e5e5;
+        }
+
+        /* HEADER */
+        .header {
+            background: #c7861b;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            width: 60px;
+        }
+
+        .logo-area h1 {
+            font-size: 24px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 40px;
+            font-weight: bold;
+        }
+
+        .nav div {
+            cursor: pointer;
+        }
+
+        /* MAIN */
+        .container {
+            padding: 30px 80px;
+        }
+
+        .back {
+            font-size: 22px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .search-bar {
+            background: #d3d3d3;
+            padding: 12px 20px;
+            border-radius: 25px;
+            width: 400px;
+            margin-bottom: 30px;
+        }
+
+        .countdown-card {
+            background: linear-gradient(90deg, #6a11cb, #f7971e);
+            padding: 30px;
+            border-radius: 25px;
+            color: black;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .countdown-left h2 {
+            margin-bottom: 10px;
+        }
+
+        .timer {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .time-box {
+            background: #2d2dd4;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .vote-btn {
+            background: #2d2dd4;
+            color: rgb(255, 255, 255);
+            padding: 15px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .see-all {
+            font-size: 14px;
+            color: #2d2dd4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .see-all:hover {
+            text-decoration: underline;
+        }
+
+        .candidates {
+            display: flex;
+            gap: 40px;
+        }
+
+        .candidate {
+            width: 120px;
+            height: 120px;
+            background: #121111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .candidates a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #b7c5c8;
+            margin-top: 50px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo-area">
+        <img src="logo.png">
+        <h1>ONLINE VOTING SYSTEM</h1>
+    </div>
+
+    <div class="nav">
+        <div> <a href="dashboard.html">Home</a></div>
+        <div> <a href="election.html">Election</a></div>
+        <div> <a href="result.html">Results</a></div>
+        <div> <a href="poll-history.html">Poll History</a></div>
+        <div> <a href="profile.html">Profile</a></div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <div class="back" onclick="goBack()">←</div>
+    
+
+    <input class="search-bar" type="text" placeholder="Search Party/Candidates">
+
+    <div class="section-title">Election Countdown</div>
+
+    <div class="countdown-card">
+
+        <div class="countdown-left">
+            <h2>Assembly Election</h2>
+            <p>General Election, State Legislative Assembly 2026</p>
+
+            <div class="timer">
+                <div class="time-box">
+                    <div id="days">00</div>
+                    Days
+                </div>
+                <div class="time-box">
+                    <div id="hours">00</div>
+                    Hours
+                </div>
+                <div class="time-box">
+                    <div id="minutes">00</div>
+                    Mins
+                </div>
+                <div class="time-box">
+                    <div id="seconds">00</div>
+                    Sec
+                </div>
+            </div>
+        </div>
+
+        
+        <a href="election.html"><button class="vote-btn">VOTE NOW</button></a>
+    </div>
+
+    <div class="section-header">
+        <div class="section-title">Parties & Candidates</div>
+        <a href="#" id="seeAll" class="see-all">See All</a>
+    </div>
+
+    <div id="previewList" class="candidates">
+        <a href="election.html" class="candidate"><img src="party1.png" width="115" alt="Party 1"></a>
+        <a href="election.html" class="candidate"><img src="party2.png" width="115" alt="Party 2"></a>
+        <a href="election.html" class="candidate"><img src="party3.png" width="115" alt="Party 3"></a>
+        <a href="election.html" class="candidate"><img src="party4.png" width="115" alt="Party 4"></a>
+        <a href="election.html" class="candidate"><img src="party5.png" width="115" alt="Party 5"></a>
+        <a href="election.html" class="candidate"><img src="party6.png" width="115" alt="Party 6"></a>
+
+    </div>
+
+    <!-- full list hidden initially -->
+    <div id="allList" class="candidates all-candidates" style="display:none; margin-top:20px;">
+        <a href="election.html" class="candidate"><img src="party1.png" width="115" alt="Party 1"></a>
+        <a href="election.html" class="candidate"><img src="party2.png" width="115" alt="Party 2"></a>
+        <a href="election.html" class="candidate"><img src="party3.png" width="115" alt="Party 3"></a>
+        <a href="election.html" class="candidate"><img src="party4.png" width="115" alt="Party 4"></a>
+        <a href="election.html" class="candidate"><img src="party5.png" width="115" alt="Party 5"></a>
+        <a href="election.html" class="candidate"><img src="party6.png" width="115" alt="Party 6"></a>
+        <a href="election.html" class="candidate"><img src="party7.png" width="115" alt="Party 7"></a>
+        <a href="election.html" class="candidate"><img src="party8.png" width="115" alt="Party 8"></a>
+    </div>
+
+</div>
+
+<div class="footer">
+    @2026 Online Voting System | Secure Digital Voting
+</div>
+
+<script>
+// clicking a candidate will navigate or show details
+const candidateLinks = document.querySelectorAll('.candidates .candidate');
+candidateLinks.forEach(link => {
+    link.addEventListener('click', function(event) {
+        alert('Displaying all candidates for this party.');
+    });
+});
+
+// see-all toggle (show full list, hide preview)
+const seeAllBtn = document.getElementById('seeAll');
+const allList = document.getElementById('allList');
+const previewList = document.getElementById('previewList');
+seeAllBtn.addEventListener('click', function(event) {
+    event.preventDefault();
+    if (allList.style.display === 'none') {
+        allList.style.display = 'flex';
+        previewList.style.display = 'none';
+        seeAllBtn.textContent = 'Hide';
+    } else {
+        allList.style.display = 'none';
+        previewList.style.display = 'flex';
+        seeAllBtn.textContent = 'See All';
+    }
+});
+</script>
+<script src="script.js"></script>
+
+}, 1000);
+
+</script>
+
+</body>
+</html>

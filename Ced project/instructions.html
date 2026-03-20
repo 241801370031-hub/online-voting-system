@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Instructions - Online Voting System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+
+        body {
+            background: #d9d9d9;
+        }
+
+        /* HEADER */
+        .header {
+            background: #c7861b;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header img {
+            position: absolute;
+            left: 20px;
+            top: 10px;
+            width: 60px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            padding: 40px 80px;
+        }
+
+        .back-btn {
+            font-size: 22px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .steps-title {
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            margin-left: 40px;
+            margin-bottom: 30px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .checkbox-area {
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        button {
+            padding: 10px 40px;
+            border: none;
+            background: #3f5db3;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #b7c5c8;
+            margin-top: 40px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="logo.png" alt="logo">
+        <h1>ONLINE VOTING SYSTEM</h1>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container">
+
+        <div class="back-btn" onclick="goBack()">←</div>
+
+        <h2>The Election is being conduct by the election Commission of India.</h2>
+
+        <p>
+            You, as being a member of the constituency under the constituencies of India and the state of Andhra Pradesh 
+            State Elections, are allowed to vote. Please take the following steps order to cast a valid vote. 
+            You are request to cast vote on your own decision and not by being pressurized or terrorised by someone. 
+            If someone threatens you for making a voting decision please contact to the given helpline number.
+        </p>
+
+        <div class="steps-title">Steps-</div>
+
+        <ul>
+            <li>Stay in the frame of your camera alone and with sufficient light for the entire duration.</li>
+            <li>Have a security keys with you as you would require it to proceed.</li>
+            <li>You're allowed to make only one vote per election.</li>
+            <li>You're allowed to choose only one candidate per election.</li>
+            <li>Candidates informed are available on the page.</li>
+            <li>Make sure that you're selecting your wanted candidate by confirming the name and symbol on the screen.</li>
+            <li>After selecting the candidate make sure to submit the vote.</li>
+            <li>Result will be announced after few days of election being completed.</li>
+            <li>You can verify your vote after the election result are announced.</li>
+        </ul>
+
+        <div class="checkbox-area">
+            <input type="checkbox" id="agree">
+            <label for="agree"> I understand will follow about steps</label>
+        </div>
+
+        <div class="buttons">
+            <button onclick="cancelVote()">Cancel</button>
+           <a href="dashboard.html"><button onclick="proceedVote()">Proceed</button></a>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        @2026 Online Voting System | Secure Digital Voting
+    </div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
